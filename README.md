@@ -50,8 +50,8 @@ The Planner detects intent from the query and routes to the correct agent chain 
 ## Setup
 
 ```bash
-git clone https://github.com/varshlaksh/Multi-Agent-Reasoning-System-for-PDF-Analysis.git
-cd Multi-Agent-Reasoning-System-for-PDF-Analysis
+git clone https://github.com/varshlaksh/Multi-Agent-Reasoning-System.git
+cd Multi-Agent-Reasoning-System
 
 python -m venv .venv
 .venv\Scripts\activate        # Windows
