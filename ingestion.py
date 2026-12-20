@@ -55,6 +55,9 @@ def embed_texts(texts: list[str]) -> list[list[float]]:
 
 
 def index_chunks(chunks: list[dict], collection_name: str = "pdf_store"):
+    if not chunks:
+        return 0
+
     collection = get_or_create_collection(collection_name)
     texts = [c["text"] for c in chunks]
     embeddings = embed_texts(texts)
