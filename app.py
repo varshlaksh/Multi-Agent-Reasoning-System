@@ -24,6 +24,8 @@ if "uploaded_docs" not in st.session_state:
     st.session_state.uploaded_docs = []
 if "collection_ready" not in st.session_state:
     st.session_state.collection_ready = False
+if "index_warning" not in st.session_state:
+    st.session_state.index_warning = None
 if "doc_paths" not in st.session_state:
     st.session_state.doc_paths = {}
 if "nav_doc" not in st.session_state:
@@ -47,6 +49,7 @@ with st.sidebar:
             delete_collection(COLLECTION_NAME)
             st.session_state.uploaded_docs = []
             st.session_state.collection_ready = False
+            st.session_state.index_warning = None
             st.session_state.messages = []
             st.session_state.doc_paths = {}
             st.session_state.nav_doc = None
@@ -73,9 +76,14 @@ with st.sidebar:
                 st.session_state.uploaded_docs.append(result)
 
             progress.progress(100, text="Done!")
-            st.session_state.collection_ready = True
-            if st.session_state.uploaded_docs:
-                st.session_state.nav_doc = st.session_state.uploaded_docs[0]["doc_name"]
+            searchable_docs = [doc for doc in st.session_state.uploaded_docs if doc["chunks"] > 0]
+            st.session_state.collection_ready = bool(searchable_docs)
+            if searchable_docs:
+                st.session_state.nav_doc = searchable_docs[0]["doc_name"]
+            else:
+                st.session_state.index_warning = (
+                    "No searchable text found. Scanned or image-only PDFs need OCR."
+                )
             st.rerun()
 
     if st.session_state.uploaded_docs:
@@ -95,7 +103,10 @@ with st.sidebar:
 
 # ── Not ready ─────────────────────────────────────────────────────────────────
 if not st.session_state.collection_ready:
-    st.info("👈 Upload and index your PDF documents to get started.")
+    if st.session_state.index_warning:
+        st.warning(st.session_state.index_warning)
+    else:
+        st.info("👈 Upload and index your PDF documents to get started.")
     st.stop()
 
 # ── Main layout ───────────────────────────────────────────────────────────────
