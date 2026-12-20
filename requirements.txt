@@ -2,6 +2,7 @@ streamlit
 groq
 chromadb
 pdfplumber
+pymupdf
 sentence-transformers
 python-dotenv
 tiktoken
