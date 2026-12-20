@@ -93,6 +93,7 @@ Takes RAG evidence as input. Groups chunks by document and asks the LLM to compa
 ## Features
 
 - Upload multiple PDFs simultaneously
+- Clear warning for scanned or image-only PDFs with no extractable text (OCR is not yet included)
 - Automatic intent detection — no toggles or buttons to switch modes
 - Citations in every answer with doc name, page number, chunk ID, score
 - Agent chain trace shown on every response
